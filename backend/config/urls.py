@@ -1,7 +1,8 @@
 """Root URL configuration."""
 
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.generic import TemplateView
 
 from apps.accounts.api.views import StaffAccountDetailView, StaffAccountListCreateView
 from apps.audit.api.views import RecentAuditEventsView
@@ -22,4 +23,13 @@ urlpatterns = [
     path("api/v1/admin/staff/", StaffAccountListCreateView.as_view(), name="staff-list-create"),
     path("api/v1/admin/staff/<uuid:pk>/", StaffAccountDetailView.as_view(), name="staff-detail"),
     path("api/v1/admin/audit/", RecentAuditEventsView.as_view(), name="audit-recent"),
+        # React frontend fallback.
+    # Keep this as the final URL pattern.
+    re_path(
+        r"^(?!api/|admin/|static/).*",
+        TemplateView.as_view(
+            template_name="index.html"
+        ),
+        name="frontend",
+    ),
 ]
