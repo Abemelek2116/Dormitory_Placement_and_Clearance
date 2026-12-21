@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class ClearanceConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.clearance"
+    label = "clearance"
+    verbose_name = "Clearance management"
