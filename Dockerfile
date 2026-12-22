@@ -43,6 +43,15 @@ COPY --from=frontend-build /app/frontend/dist/ /app/frontend/dist/
 
 WORKDIR /app/backend
 
+# Ensure Python can find the Django apps package.
+ENV PYTHONPATH="/app/backend"
+
+# Verify that the application package exists in the image.
+RUN test -f /app/backend/apps/__init__.py \
+    && python -c "import apps; print('Apps package found:', apps.__file__)"
+
+# Collect static files during image building.
+
 # Collect static files during image building.
 # These are temporary build-only settings, not live secrets.
 RUN DJANGO_SECRET_KEY="build-only-placeholder" \
