@@ -18,3 +18,8 @@ venv
 **/playwright-report
 **/.pytest_cache
 **/.ruff_cache
+
+# Exclude environment files from every directory
+**/.env
+**/.env.*
+!**/.env.example
